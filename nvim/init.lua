@@ -671,6 +671,17 @@ do
         },
     })
 
+    vim.api.nvim_create_autocmd("ColorScheme", {
+        group = vim.api.nvim_create_augroup("darcula-comment-color", { clear = true }),
+        pattern = "darcula",
+        callback = function()
+            local green = "#6A8759"
+            vim.api.nvim_set_hl(0, "Comment", { fg = green, italic = true })
+            -- Treesitter's group, in case the theme sets it explicitly
+            vim.api.nvim_set_hl(0, "@comment", { fg = green, italic = true })
+        end,
+    })
+
     -- Persist the colorscheme across sessions
     local state_file = vim.fn.stdpath("data") .. "/colorscheme.txt"
     local default_scheme = "darcula"
