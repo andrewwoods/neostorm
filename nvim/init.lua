@@ -601,6 +601,7 @@ do
 
                 -- (Default) Only show the documentation popup when manually triggered
                 completion = { documentation = { auto_show = false } },
+                signature = { enabled = true },
 
                 -- Default list of enabled providers defined so that you can extend it
                 -- elsewhere in your config, without redefining it, due to `opts_extend`
@@ -620,6 +621,14 @@ do
                     -- Configuration here, or leave empty to use defaults
                 })
             end,
+        },
+        {
+            "L3MON4D3/LuaSnip",
+            dependencies = { "rafamadriz/friendly-snippets" },
+            -- Snippet Engine
+            opts = {
+                version = vim.version.range("2.*"),
+            },
         },
         {
             "mfussenegger/nvim-lint",
@@ -756,6 +765,8 @@ do
         -- Shows a signature help window while you type arguments for a function
         signature = { enabled = true },
     })
+
+    require("luasnip").setup({})
 
     vim.api.nvim_create_autocmd("ColorScheme", {
         group = vim.api.nvim_create_augroup("darcula-comment-color", { clear = true }),
