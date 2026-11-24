@@ -315,6 +315,14 @@ do
                 { "nvim-tree/nvim-web-devicons", enabled = vim.g.have_nerd_font },
             },
             config = function()
+                vim.diagnostic.config({
+                    virtual_text = {
+                        severity = { min = vim.diagnostic.severity.WARN }, -- hide hints/info
+                    },
+                    signs = true,
+                    severity_sort = true,
+                })
+
                 require("telescope").setup({
                     extensions = {
                         ["ui-select"] = {
@@ -424,11 +432,10 @@ do
                 end, { desc = "UI: Toggle Diagnostics Float" })
 
                 vim.keymap.set("n", "<leader>ud", function()
-                    if vim.diagnostic.is_enabled() then
-                        vim.diagnostic.enable(false)
-                    else
-                        vim.diagnostic.enable(true)
-                    end
+                    local vl = vim.diagnostic.config().virtual_text
+                    local current = ! vl
+
+                    vim.diagnostic.config({ virtual_text = current })
                 end, { desc = "UI: Toggle Diagnostics" })
 
                 vim.keymap.set("n", "<leader>ue", function()
