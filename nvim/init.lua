@@ -377,7 +377,17 @@ do
                     })
                 end, { desc = "[S]earch current [w]ord" })
                 vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })
+                vim.keymap.set("v", "<leader>sh", function()
+                    local start_pos = vim.fn.getpos("v")
+                    local end_pos = vim.fn.getpos(".")
+                    local lines = vim.fn.getregion(start_pos, end_pos, { type = vim.fn.mode() })
+                    local text = vim.trim(table.concat(lines, " "))
 
+                    -- leave visual mode before opening Telescope
+                    vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "n", false)
+
+                    require("telescope.builtin").help_tags({ default_text = text })
+                end, { desc = "[S]earch [H]elp for selection" })
                 vim.keymap.set("n", "<leader>3", function()
                     local items = {
                         {
