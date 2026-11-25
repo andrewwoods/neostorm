@@ -631,6 +631,67 @@ do
             },
         },
         {
+            "mfussenegger/nvim-dap",
+            dependencies = {
+               "nvim-neotest/nvim-nio",
+               "rcarriga/nvim-dap-ui",
+            },
+            config = function()
+                require("dapui").setup()
+
+                local dap = require("dap")
+                local dapui = require("dapui")
+
+                dap.adapters.php = {
+                    type = "executable",
+                    command = "node",
+                    args = { os.getenv("HOME") .. "/opt/vscode-php-debug/out/phpDebug.js" },
+                }
+
+                dap.configurations.php = {
+                    {
+                        -- Run PHP right from the editor
+                        name = "Run current script",
+                        type = "php",
+                        request = "launch",
+                        port = 9003,
+                        cwd = "${fileDirname}",
+                        program = "${file}",
+                        runtimeExecutable = "php",
+                        env = {
+                            XDEBUG_MODE = "develop,debug",
+                            XDEBUG_SESSION = "1",
+                        },
+                    },
+                }
+
+                -- toggle the UI elements after certain events
+                dap.listeners.after.event_initialized["dapui_config"] = function()
+                    dapui.open()
+                end
+
+                dap.listeners.before.event_terminated["dapui_config"] = function()
+                    dapui.close()
+                end
+
+                dap.listeners.before.event_exited["dapui_config"] = function()
+                    dapui.close()
+                end
+
+                dapui.setup()
+
+                local keymap = vim.keymap
+
+                keymap.set("n", "<leader>D", "<cmd>DapNew<CR>", { desc = "Start Debugging" })
+                keymap.set("n", "<F6>", "<cmd>DapToggleBreakpoint<CR>", { desc = "Toggle Breakpoint" })
+                keymap.set("n", "<F7>", "<cmd>DapStepInto<CR>", { desc = "Step Into" })
+                keymap.set("n", "<M-F7>", "<cmd>DapStepOut<CR>", { desc = "Step Out" })
+                keymap.set("n", "<F8>", "<cmd>DapStepOver<CR>", { desc = "Step Over" })
+                keymap.set("n", "<F9>", "<cmd>DapContinue<CR>", { desc = "Resume Program" })
+                keymap.set("n", "<M-F9>", "<cmd>lua require('dapui').close()<CR>", { desc = "Quit Debugger" })
+            end,
+        },
+        {
             "mfussenegger/nvim-lint",
             opts = {
                 linters_by_ft = {
