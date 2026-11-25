@@ -249,7 +249,7 @@ do
                 formatters_by_ft = {
                     -- :help conform-formatters
                     lua = { "stylua" },
-                    php = { "php_cs_fixer" },
+                    php = { "pint", "php_cs_fixer", stop_after_first = true },
                     python = { "black" },
                     sh = { "shfmt" },
                     bash = { "shfmt" },
@@ -263,6 +263,11 @@ do
                         python = true,
                         php = true,
                         javascript = true,
+                    },
+                },
+                formatters = {
+                    pint = {
+                        append_args = { "--config", "pint.json" },
                     },
                 },
             },
@@ -888,6 +893,7 @@ do
         pyright = {},
         shellcheck = {},
         markdownlint = {},
+        pint = {},
         intelephense = {
             {
                 environment = {
