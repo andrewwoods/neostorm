@@ -461,6 +461,15 @@ do
                     vim.cmd("new | put =execute('messages') | setlocal buftype=nofile")
                 end, { desc = "UI: Display messages in buffer" })
 
+                vim.keymap.set("n", "<leader>ur", function()
+                    local paths = vim.api.nvim_list_runtime_paths()
+                    vim.cmd("enew")
+                    vim.api.nvim_buf_set_lines(0, 0, -1, false, paths)
+                    vim.bo.buftype = "nofile"
+                    vim.bo.bufhidden = "wipe"
+                    vim.bo.swapfile = false
+                end, { desc = "UI: Display Runtime Paths" })
+
                 vim.keymap.set("n", "<leader><leader>", builtin.buffers, { desc = "List Open Files" })
 
                 vim.api.nvim_create_autocmd("LspAttach", {
