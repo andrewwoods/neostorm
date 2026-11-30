@@ -250,6 +250,7 @@ do
                     -- :help conform-formatters
                     lua = { "stylua" },
                     php = { "pint", "php_cs_fixer", stop_after_first = true },
+                    markdown = { "markdownlint", stop_after_first = true },
                     python = { "black" },
                     sh = { "shfmt" },
                     bash = { "shfmt" },
@@ -262,6 +263,7 @@ do
                         lua = true,
                         python = true,
                         php = true,
+                        markdown = true,
                         javascript = true,
                     },
                 },
