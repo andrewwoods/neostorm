@@ -976,6 +976,14 @@ do
         markdownlint = {},
         pint = {},
         intelephense = {
+            inlayHints = {
+                parameterNames = { enabled = 'all' },
+                parameterTypes = { enabled = true },
+                variableTypes = { enabled = true },
+                propertyDeclarationTypes = { enabled = true },
+                functionLikeReturnTypes = { enabled = true },
+                classLikeReturnTypes = { enabled = true },
+            },
             {
                 environment = {
                     phpVersion = "8.4",
