@@ -446,11 +446,15 @@ do
                     vim.diagnostic.open_float()
                 end, { desc = "UI: Toggle Diagnostics Float" })
 
+                local saved_virtual_text
                 vim.keymap.set("n", "<leader>ud", function()
-                    local vl = vim.diagnostic.config().virtual_text
-                    local current = ! vl
-
-                    vim.diagnostic.config({ virtual_text = current })
+                    local vt = vim.diagnostic.config().virtual_text
+                    if vt then
+                        saved_virtual_text = vt
+                        vim.diagnostic.config({ virtual_text = false })
+                    else
+                        vim.diagnostic.config({ virtual_text = saved_virtual_text or true })
+                    end
                 end, { desc = "UI: Toggle Diagnostics" })
 
                 vim.keymap.set("n", "<leader>ue", function()
