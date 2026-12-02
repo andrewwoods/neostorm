@@ -361,12 +361,40 @@ do
 					builtin.oldfiles({ only_cwd = true })
 				end, { desc = "Open Recent Files" })
 
-				vim.keymap.set(
-					"n",
-					"<leader>O",
-					builtin.find_files,
-					{ desc = "Open Files" }
-				)
+				vim.keymap.set("n", "<leader>O", function()
+					local items = {
+						{
+							label = "Classes",
+							action = function()
+								builtin.lsp_dynamic_workspace_symbols({
+									symbols = { "class" },
+									prompt_title = "Search Classes",
+								})
+							end,
+						},
+						{
+							label = "Functions and Methods",
+							action = function()
+								builtin.lsp_dynamic_workspace_symbols({
+									query = "",
+									symbols = { "method", "function" },
+									prompt_title = "Search Functions and Methods",
+								})
+							end,
+						},
+					}
+
+					vim.ui.select(items, {
+						prompt = "Open by Symbol Type",
+						format_item = function(item)
+							return item.label
+						end,
+					}, function(choice)
+						if choice then
+							choice.action()
+						end
+					end)
+				end, { desc = "Open by Symbol Type" })
 
 				vim.keymap.set(
 					"n",
