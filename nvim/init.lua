@@ -400,7 +400,7 @@ do
 					"n",
 					"<leader>pf",
 					builtin.find_files,
-					{ desc = "[P]roject [F]iles" }
+					{ desc = "All [P]roject [F]iles" }
 				)
 				vim.keymap.set(
 					"n",
