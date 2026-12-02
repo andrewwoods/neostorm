@@ -19,10 +19,10 @@ project approaches the issue from the opposite direction — to put aspects of
 PhpStorm into Neovim. More precisely, make Neovim act like PhpStorm while acting
 while keeping the things that make Neovim great.
 
-> [!IMPORTANT] Hypothesis 
+> [!IMPORTANT] Hypothesis
 >
 > Can one create an IDE in Neovim, using the same keyboard shortcuts as
-> PhpStorm? 
+> PhpStorm?
 
 That's how this project started. However, many of the keystroke combinations
 used in PhpStorm are unavailble. The `CMD` on Mac gets captured before reaching
@@ -34,23 +34,21 @@ ready to go. Setting up your tools takes time, and is a common barrier to
 creating high-quality professional code. NeoStorm wants to make it easy to do
 the right thing.
 
-
 ## Version
 
-The current version is 2026.11.01. This project uses [calendar versioning](https://calver.org).
+The current version is 2026.12.01. This project uses [calendar versioning](https://calver.org).
 
 Use `:NeoStorm version` to report the current version.
 
 ## Table of Contents
 
-* [FAQ: Frequently Asked Questions](docs/faq.md) 
+* [FAQ: Frequently Asked Questions](docs/faq.md)
 * [Keymaps](docs/keymaps.md)
-
 
 ## Features
 
 * Powered by Telescope (requires RipGrep and FZF)
-* Default Themes support (**darcula**, catpuccin, dracula, github, gruvbox)
+* Default Themes support (__darcula__, catpuccin, dracula, github, gruvbox)
 * Quickfix Support
 * Copy Path Reference
 * Uses Intelephense LSP
@@ -65,8 +63,14 @@ Use `:NeoStorm version` to report the current version.
 * Copy File and Directory Paths
 * Dynamic keymap menu via which-key
 
-
 ## Installation
+
+Some of the formatters and linters may need to be manually enabled with Mason,
+if they don't load automatically.
+
+```
+:Mason
+```
 
 > [!IMPORTANT] External Command Installation
 > You'll need to include external commands. How you install them is up to you.
@@ -74,7 +78,6 @@ Use `:NeoStorm version` to report the current version.
 >
 > * fzf
 > * ripgrep
-> * lazygit
 > * psalm
 >
 
@@ -82,8 +85,6 @@ Use `:NeoStorm version` to report the current version.
 1. Create the `alias neostorm='NVIM_APPNAME="neostorm" nvim -u ~/opt/neostorm/nvim/init.lua'`
 1. Run `neostorm` at the root of your project
 
-
 ## Credits and Acknowledgments
 
 * Project Creator:  [Andrew Woods](https://andrewwoods.net)
-
