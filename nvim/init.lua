@@ -26,7 +26,7 @@ while taking inspiration from PhpStorm.
 
 local M = {}
 
-M.version = "2026.11.01"
+M.version = "2026.12.01"
 
 --[[
 	=============================================================
