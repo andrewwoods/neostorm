@@ -810,6 +810,17 @@ do
 							"public",
 						},
 					},
+					{
+						-- Debug a page served by Laravel Sail.
+						name = "Laravel Sail: Listen for Xdebug (web)",
+						type = "php",
+						request = "launch",
+						port = 9003,
+						-- log = true, -- remove once it works
+						pathMappings = {
+							["/var/www/html"] = "${workspaceFolder}",
+						},
+					},
 				}
 
 				-- toggle the UI elements after certain events
