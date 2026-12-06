@@ -794,6 +794,22 @@ do
 							XDEBUG_SESSION = "1",
 						},
 					},
+					{
+						-- Debug a page served by PHP's built-in server, started by the adapter
+						name = "Built-in web server, port 8000",
+						type = "php",
+						request = "launch",
+						port = 9003,
+						cwd = "${workspaceFolder}",
+						runtimeArgs = {
+							"-dxdebug.mode=debug",
+							"-dxdebug.start_with_request=yes",
+							"-S",
+							"localhost:8000",
+							"-t",
+							"public",
+						},
+					},
 				}
 
 				-- toggle the UI elements after certain events
