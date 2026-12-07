@@ -794,6 +794,32 @@ do
 							XDEBUG_SESSION = "1",
 						},
 					},
+					{
+						-- Debug a page served by PHP's built-in server, started by the adapter
+						name = "Built-in web server, port 8000",
+						type = "php",
+						request = "launch",
+						port = 9003,
+						cwd = "${workspaceFolder}",
+						runtimeArgs = {
+							"-dxdebug.mode=debug",
+							"-dxdebug.start_with_request=yes",
+							"-S",
+							"localhost:8000",
+							"-t",
+							"public",
+						},
+					},
+					{
+						-- Debug a page served by Laravel Sail.
+						name = "Laravel Sail: Listen for Xdebug (web)",
+						type = "php",
+						request = "launch",
+						port = 9003,
+						pathMappings = {
+							["/var/www/html"] = "${workspaceFolder}",
+						},
+					},
 				}
 
 				-- toggle the UI elements after certain events
@@ -809,7 +835,21 @@ do
 					dapui.close()
 				end
 
-				dapui.setup()
+				---@diagnostic disable-next-line: missing-fields
+				dapui.setup({
+					layouts = {
+						{
+							-- Bottom tray, like PhpStorm's Debug tool window
+							elements = {
+								{ id = "stacks", size = 0.35 }, -- Frames
+								{ id = "scopes", size = 0.35 }, -- Variables
+								{ id = "watches", size = 0.30 },
+							},
+							size = 15, -- height in lines (use a value < 1 for a fraction of the screen)
+							position = "bottom",
+						},
+					},
+				})
 
 				local keymap = vim.keymap
 
@@ -826,8 +866,10 @@ do
 					{ desc = "Toggle Breakpoint" }
 				)
 				keymap.set("n", "<F7>", "<cmd>DapStepInto<CR>", { desc = "Step Into" })
-				keymap.set("n", "<M-F7>", "<cmd>DapStepOut<CR>", { desc = "Step Out" })
 				keymap.set("n", "<F8>", "<cmd>DapStepOver<CR>", { desc = "Step Over" })
+				keymap.set("n", "<S-F8>", "<cmd>DapStepOut<CR>", { desc = "Step Out" })
+				-- Some terminals map F1-F12 to F13-F24 when pressing the Shift key
+				keymap.set("n", "<F20>", "<cmd>DapStepOut<CR>", { desc = "Step Out" })
 				keymap.set(
 					"n",
 					"<F9>",
@@ -836,9 +878,15 @@ do
 				)
 				keymap.set(
 					"n",
-					"<M-F9>",
+					"<F10>",
+					"<cmd>DapTerminate<CR>",
+					{ desc = "Stop Debugging" }
+				)
+				keymap.set(
+					"n",
+					"<F11>",
 					"<cmd>lua require('dapui').close()<CR>",
-					{ desc = "Quit Debugger" }
+					{ desc = "Close Debugger" }
 				)
 			end,
 		},
