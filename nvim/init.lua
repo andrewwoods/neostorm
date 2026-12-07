@@ -877,9 +877,15 @@ do
 				)
 				keymap.set(
 					"n",
-					"<M-F9>",
+					"<F10>",
+					"<cmd>DapTerminate<CR>",
+					{ desc = "Stop Debugging" }
+				)
+				keymap.set(
+					"n",
+					"<F11>",
 					"<cmd>lua require('dapui').close()<CR>",
-					{ desc = "Quit Debugger" }
+					{ desc = "Close Debugger" }
 				)
 			end,
 		},
