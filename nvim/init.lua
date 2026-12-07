@@ -816,7 +816,6 @@ do
 						type = "php",
 						request = "launch",
 						port = 9003,
-						-- log = true, -- remove once it works
 						pathMappings = {
 							["/var/www/html"] = "${workspaceFolder}",
 						},
@@ -867,8 +866,10 @@ do
 					{ desc = "Toggle Breakpoint" }
 				)
 				keymap.set("n", "<F7>", "<cmd>DapStepInto<CR>", { desc = "Step Into" })
-				keymap.set("n", "<M-F7>", "<cmd>DapStepOut<CR>", { desc = "Step Out" })
 				keymap.set("n", "<F8>", "<cmd>DapStepOver<CR>", { desc = "Step Over" })
+				keymap.set("n", "<S-F8>", "<cmd>DapStepOut<CR>", { desc = "Step Out" })
+				-- Some terminals map F1-F12 to F13-F24 when pressing the Shift key
+				keymap.set("n", "<F20>", "<cmd>DapStepOut<CR>", { desc = "Step Out" })
 				keymap.set(
 					"n",
 					"<F9>",
