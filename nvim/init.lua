@@ -836,7 +836,21 @@ do
 					dapui.close()
 				end
 
-				dapui.setup()
+				---@diagnostic disable-next-line: missing-fields
+				dapui.setup({
+					layouts = {
+						{
+							-- Bottom tray, like PhpStorm's Debug tool window
+							elements = {
+								{ id = "stacks", size = 0.35 }, -- Frames
+								{ id = "scopes", size = 0.35 }, -- Variables
+								{ id = "watches", size = 0.30 },
+							},
+							size = 15, -- height in lines (use a value < 1 for a fraction of the screen)
+							position = "bottom",
+						},
+					},
+				})
 
 				local keymap = vim.keymap
 
